@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Ads POA — ID Cosmetic Clinic</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,sans-serif;background:#F4F1EC;color:#1C1A17;min-height:100vh}
+
+  :root{
+    --gold:#B5924A;
+    --gold-light:#F5EDD9;
+    --gold-mid:#D4AE6A;
+    --dark:#1C1A17;
+    --charcoal:#3A3530;
+    --muted:#7A7168;
+    --border:#E2D9C8;
+    --cream:#FAF8F4;
+    --white:#FFFFFF;
+    --red-light:#FEF0EF;
+    --red-text:#922B21;
+    --red-border:#F5B7B1;
+  }
+
+  .page-wrap{max-width:960px;margin:0 auto;padding:32px 20px 60px}
+
+  .poa-header{background:#1C1A17;padding:32px 36px 28px;border-radius:12px 12px 0 0}
+  .poa-header h1{color:#fff;font-size:20px;font-weight:500;letter-spacing:.3px;font-family:Arial,sans-serif}
+  .poa-header .sub{color:#B5924A;font-size:13px;margin-top:8px;font-weight:400}
+  .poa-header .meta{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+  .poa-header .meta span{color:#9A9080;font-size:12px}
+  .poa-header .meta strong{color:#D4AE6A;font-weight:500}
+
+  .poa-nav{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--border);background:var(--cream);padding:0 16px;overflow-x:auto}
+  .nav-btn{background:none;border:none;padding:14px 15px;font-size:13px;font-family:Arial,sans-serif;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-weight:400;transition:color .15s}
+  .nav-btn:hover{color:var(--dark)}
+  .nav-btn.active{color:#B5924A;border-bottom:2px solid #B5924A;font-weight:500}
+
+  .poa-body{padding:32px 36px 36px;background:var(--white);border-radius:0 0 12px 12px;border:0.5px solid var(--border);border-top:none;min-height:400px}
+
+  .section{display:none}
+  .section.active{display:block}
+
+  .gold-bar{height:3px;background:#B5924A;width:36px;margin-bottom:16px;border-radius:2px}
+  .sec-title{font-size:17px;font-weight:500;color:var(--dark);margin-bottom:14px;font-family:Arial,sans-serif}
+  .sec-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.65}
+
+  .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+  .stat-card{background:var(--cream);border-radius:8px;padding:16px 18px;border:0.5px solid var(--border)}
+  .stat-card .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;font-family:Arial,sans-serif}
+  .stat-card .val{font-size:24px;font-weight:500;color:var(--dark)}
+  .stat-card .sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+  .budget-bar-bg{background:var(--border);height:6px;border-radius:3px;overflow:hidden;margin-top:6px}
+  .budget-bar-fill{height:100%;background:#B5924A;border-radius:3px;transition:width .4s ease}
+
+  .camp-card{border:0.5px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:14px;background:var(--white);transition:border-color .15s}
+  .camp-card:hover{border-color:var(--gold-mid)}
+  .camp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:12px;flex-wrap:wrap}
+  .camp-name{font-size:14px;font-weight:500;color:var(--dark)}
+  .camp-budget{background:var(--gold-light);color:#7A5A1E;font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500;white-space:nowrap}
+  .camp-type{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .camp-goal{font-size:13px;color:var(--charcoal);line-height:1.55}
+  .budget-bar-wrap{margin-top:12px}
+  .budget-bar-label{font-size:11px;color:var(--muted);margin-bottom:4px}
+
+  .kw-tier{margin-bottom:22px}
+  .kw-tier-label{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:8px;font-family:Arial,sans-serif}
+  .tier-dot{width:8px;height:8px;border-radius:50%;background:#B5924A;flex-shrink:0}
+  .tier-dot.neg{background:#C0392B}
+  .tier-dot.mid{background:#D4AE6A}
+  .kw-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:12px;padding:5px 11px;border-radius:4px;font-family:Arial,sans-serif;line-height:1.4}
+  .chip-t1{background:var(--gold-light);color:#7A5A1E;border:0.5px solid #D4AE6A}
+  .chip-t2{background:var(--cream);color:var(--charcoal);border:0.5px solid var(--border)}
+  .chip-neg{background:var(--red-light);color:var(--red-text);border:0.5px solid var(--red-border)}
+
+  .lp-card{border:0.5px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px;background:var(--white)}
+  .lp-head{background:#1C1A17;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .lp-head span:first-child{color:#fff;font-size:14px;font-weight:500}
+  .lp-url{color:#B5924A;font-size:12px;font-family:'Courier New',monospace}
+  .lp-body{padding:18px 22px}
+  .lp-headline{font-size:13px;font-style:italic;color:var(--gold);margin-bottom:14px;border-left:3px solid #B5924A;padding-left:10px;line-height:1.5}
+  .lp-items{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .lp-item{font-size:12px;color:var(--charcoal);padding:6px 10px;background:var(--cream);border-radius:4px;line-height:1.45}
+  .lp-excl{margin-top:12px;font-size:12px;color:var(--muted);padding-top:10px;border-top:0.5px solid var(--border)}
+
+  .ad-block{background:var(--cream);border-radius:8px;padding:18px 22px;margin-bottom:18px;border:0.5px solid var(--border)}
+  .ad-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+  .ad-headline{font-size:15px;color:#1a0dab;font-weight:500;line-height:1.45;margin-bottom:5px}
+  .ad-url{font-size:12px;color:#006621;margin-bottom:7px}
+  .ad-desc{font-size:13px;color:#545454;line-height:1.55}
+
+  .ext-section{margin-bottom:16px}
+  .ext-label{font-size:11px;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.4px}
+  .ext-row{display:flex;gap:7px;flex-wrap:wrap}
+  .ext-badge{font-size:12px;padding:5px 11px;border-radius:4px;background:var(--gold-light);color:#7A5A1E;border:0.5px solid #D4AE6A}
+  .ext-badge.off{background:#F5F5F5;color:var(--muted);border-color:var(--border);text-decoration:line-through}
+
+  .hs-step{display:flex;gap:16px;margin-bottom:18px;align-items:flex-start}
+  .hs-num{width:30px;height:30px;border-radius:50%;background:#1C1A17;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+  .hs-title{font-size:14px;font-weight:500;color:var(--dark);margin-bottom:5px}
+  .hs-desc{font-size:13px;color:var(--charcoal);line-height:1.58}
+
+  .hs-pipeline{display:flex;flex-wrap:wrap;margin-top:18px;border-radius:8px;overflow:hidden;border:0.5px solid var(--border)}
+  .pipe-stage{flex:1;min-width:90px;text-align:center;padding:12px 6px;border-right:0.5px solid var(--border);font-size:11px;background:var(--cream)}
+  .pipe-stage:last-child{border-right:none}
+  .pipe-stage.active-pipe{background:#1C1A17;color:#fff}
+  .ps-label{font-weight:500;font-size:12px;display:block;margin-bottom:4px;color:var(--dark)}
+  .ps-sub{font-size:10px;color:var(--muted);display:block}
+  .pipe-stage.active-pipe .ps-label{color:#fff}
+  .pipe-stage.active-pipe .ps-sub{color:#B5924A}
+
+  .bid-phase{border:0.5px solid var(--border);border-radius:10px;padding:18px 22px;margin-bottom:14px}
+  .bid-phase-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+  .bid-phase-name{font-size:14px;font-weight:500;color:var(--dark)}
+  .bid-tag{font-size:11px;padding:4px 12px;border-radius:20px;background:var(--gold-light);color:#7A5A1E}
+  .bid-detail{font-size:13px;color:var(--charcoal);line-height:1.62}
+
+  .conv-card{border:0.5px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px}
+  .conv-title{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:5px}
+  .conv-desc{font-size:13px;color:var(--charcoal);line-height:1.55}
+
+  .timeline-week{border-bottom:0.5px solid var(--border)}
+  .timeline-week:last-child{border-bottom:none}
+  .week-head{display:flex;justify-content:space-between;align-items:center;padding:16px 0;cursor:pointer;user-select:none}
+  .week-head:hover .week-label-text{color:var(--gold)}
+  .week-label{font-size:14px;font-weight:500;color:var(--dark);display:flex;align-items:center;gap:12px}
+  .week-label-text{transition:color .15s}
+  .week-badge{font-size:11px;padding:3px 11px;border-radius:20px;font-weight:500}
+  .wk-crit{background:#1C1A17;color:#B5924A}
+  .wk-next{background:var(--gold-light);color:#7A5A1E}
+  .wk-future{background:var(--cream);color:var(--muted);border:0.5px solid var(--border)}
+  .wk-arrow{color:var(--muted);font-size:18px;transition:transform .2s;line-height:1}
+  .week-tasks{display:none;padding-bottom:16px}
+  .week-tasks.open{display:block}
+  .progress-bar-wrap{margin-top:4px}
+  .progress-num{font-size:12px;color:var(--muted)}
+
+  .task-item{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid var(--border)}
+  .task-item:last-child{border-bottom:none}
+  .task-check{width:20px;height:20px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:1px;cursor:pointer;background:var(--white);display:flex;align-items:center;justify-content:center;transition:all .15s}
+  .task-check:hover{border-color:var(--gold)}
+  .task-check.done{background:#1C1A17;border-color:#1C1A17}
+  .task-check.done::after{content:'';display:block;width:5px;height:9px;border:2px solid #B5924A;border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px)}
+  .task-text{font-size:13px;color:var(--charcoal);line-height:1.55;flex:1;padding-top:1px}
+  .task-text.done-text{color:var(--muted);text-decoration:line-through}
+  .task-pill{font-size:10px;padding:2px 8px;border-radius:10px;margin-top:3px;display:inline-block;font-family:Arial,sans-serif}
+  .p-crit{background:var(--red-light);color:var(--red-text)}
+  .p-high{background:var(--gold-light);color:#7A5A1E}
+  .p-norm{background:var(--cream);color:var(--muted);border:0.5px solid var(--border)}
+
+  .quality-list{list-style:none;padding:0}
+  .quality-list li{display:flex;gap:14px;padding:14px 0;border-bottom:0.5px solid var(--border);align-items:flex-start;font-size:13px;color:var(--charcoal);line-height:1.6}
+  .quality-list li:last-child{border-bottom:none}
+  .q-num{width:26px;height:26px;border-radius:50%;background:#B5924A;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+
+  .remark-seg{border:0.5px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:12px;background:var(--white)}
+  .seg-name{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:5px}
+  .seg-desc{font-size:13px;color:var(--charcoal);line-height:1.5;margin-bottom:8px}
+  .seg-msg{font-size:12px;font-style:italic;color:var(--gold);padding-left:10px;border-left:3px solid #B5924A;line-height:1.5}
+
+  .info-box{background:var(--cream);border-radius:8px;padding:15px 18px;font-size:13px;color:var(--charcoal);line-height:1.65;border:0.5px solid var(--border);margin-top:16px}
+
+  .rationale-box{background:var(--gold-light);border-radius:8px;padding:15px 18px;font-size:13px;color:#5A3E10;line-height:1.65;border:0.5px solid #D4AE6A;margin-top:20px}
+
+  .footer{text-align:center;margin-top:32px;font-size:12px;color:var(--muted);font-family:Arial,sans-serif}
+
+  @media(max-width:600px){
+    .poa-header{padding:22px 20px 18px}
+    .poa-body{padding:22px 18px 24px}
+    .lp-items{grid-template-columns:1fr}
+    .camp-header{flex-direction:column;gap:8px}
+    .poa-nav{padding:0 8px}
+    .nav-btn{padding:12px 10px;font-size:12px}
+    .stat-row{grid-template-columns:1fr 1fr}
+    .hs-pipeline{flex-direction:column}
+    .pipe-stage{border-right:none;border-bottom:0.5px solid var(--border)}
+    .pipe-stage:last-child{border-bottom:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="poa-header">
+    <h1>Google Ads — Plan of Action</h1>
+    <div class="sub">ID Cosmetic Clinic &nbsp;|&nbsp; Toronto &amp; GTA &nbsp;|&nbsp; Physician-Led Med Spa</div>
+    <div class="meta">
+      <span>Monthly budget: <strong>$3,000 CAD</strong></span>
+      <span>Campaigns: <strong>3</strong></span>
+      <span>Landing pages: <strong>4 (live Day 1)</strong></span>
+      <span>Full setup: <strong>End of Week 1</strong></span>
+    </div>
+  </div>
+
+  <div class="poa-nav" id="nav">
+    <button class="nav-btn active" data-sec="overview">Overview</button>
+    <button class="nav-btn" data-sec="campaigns">Campaigns</button>
+    <button class="nav-btn" data-sec="keywords">Keywords</button>
+    <button class="nav-btn" data-sec="landing">Landing pages</button>
+    <button class="nav-btn" data-sec="creative">Ad creative</button>
+    <button class="nav-btn" data-sec="hubspot">HubSpot</button>
+    <button class="nav-btn" data-sec="bidding">Bidding</button>
+    <button class="nav-btn" data-sec="timeline">Rollout</button>
+    <button class="nav-btn" data-sec="quality">Lead quality</button>
+  </div>
+
+  <div class="poa-body">
+
+    <!-- OVERVIEW -->
+    <div class="section active" id="sec-overview">
+      <div class="gold-bar"></div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="lbl">Monthly budget</div><div class="val">$3,000</div><div class="sub">Canadian dollars</div></div>
+        <div class="stat-card"><div class="lbl">Campaigns</div><div class="val">3</div><div class="sub">Search + Remarketing</div></div>
+        <div class="stat-card"><div class="lbl">Landing pages</div><div class="val">4</div><div class="sub">Live from Day 1</div></div>
+        <div class="stat-card"><div class="lbl">Full setup by</div><div class="val">Day 7</div><div class="sub">HubSpot advanced by Day 14</div></div>
+      </div>
+
+      <div class="sec-title">Budget allocation</div>
+      <div style="margin-bottom:28px">
+        <div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--charcoal)">High-Value Injectables</span><span style="font-size:13px;font-weight:500;color:var(--dark)">$1,400 / month</span></div>
+          <div class="budget-bar-bg"><div class="budget-bar-fill" style="width:46.7%"></div></div>
+        </div>
+        <div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--charcoal)">Laser &amp; Body Treatments</span><span style="font-size:13px;font-weight:500;color:var(--dark)">$900 / month</span></div>
+          <div class="budget-bar-bg"><div class="budget-bar-fill" style="width:30%"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;color:var(--charcoal)">Remarketing + Brand Protection</span><span style="font-size:13px;font-weight:500;color:var(--dark)">$700 / month</span></div>
+          <div class="budget-bar-bg"><div class="budget-bar-fill" style="width:23.3%"></div></div>
+        </div>
+      </div>
+
+      <div class="sec-title">Strategic rationale</div>
+      <div style="font-size:13px;color:var(--charcoal);line-height:1.72">
+        Google Search captures <strong>active, in-market intent</strong>. Someone searching "Botox Toronto" is in-market right now, with a problem they want solved today. The campaign architecture funnels the majority of budget toward injectable treatments — the highest revenue-per-appointment category with the strongest search volume across the GTA.<br><br>
+        All traffic is directed to treatment-specific landing pages built and live from Day 1. HubSpot integration tracks lead quality end-to-end: from the keyword clicked to whether the patient showed up for their appointment. Budget decisions are driven by that downstream data, not just form fills.
+      </div>
+
+      <div class="rationale-box" style="margin-top:22px">
+        The clinic team calling every lead within 5 minutes is non-negotiable. The best-performing Google Ads campaign cannot compensate for a 24-hour response delay. Speed of first contact is the single largest variable in appointment show-up rate.
+      </div>
+    </div>
+
+    <!-- CAMPAIGNS -->
+    <div class="section" id="sec-campaigns">
+      <div class="gold-bar"></div>
+      <div class="sec-title">Campaign architecture</div>
+      <div class="sec-sub">Three tightly scoped campaigns maintain budget control and Quality Score isolation. Injectables receive the majority of budget as the highest-revenue, highest-intent treatment category.</div>
+
+      <div class="camp-card">
+        <div class="camp-header">
+          <span class="camp-name">Campaign 1 — High-Value Injectables</span>
+          <span class="camp-budget">$1,400 / month</span>
+        </div>
+        <div class="camp-type">Search | Exact match + Phrase match only</div>
+        <div class="camp-goal">Targets Botox, lip fillers, cheek fillers, Sculptra, Belkyra, jawline contouring, and nose fillers. Highest revenue per appointment. Receives priority budget allocation across the account.</div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label">Share of total monthly budget — 46.7%</div>
+          <div class="budget-bar-bg"><div class="budget-bar-fill" style="width:46.7%"></div></div>
+        </div>
+      </div>
+
+      <div class="camp-card">
+        <div class="camp-header">
+          <span class="camp-name">Campaign 2 — Laser &amp; Body Treatments</span>
+          <span class="camp-budget">$900 / month</span>
+        </div>
+        <div class="camp-type">Search | Exact match + Phrase match only</div>
+        <div class="camp-goal">Targets laser hair removal, Ai BBL HEROic, Fotona 4D, skin rejuvenation, and pigmentation treatments. Positioned on premium technology and Health Canada certification vs budget laser chains.</div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label">Share of total monthly budget — 30%</div>
+          <div class="budget-bar-bg"><div class="budget-bar-fill" style="width:30%"></div></div>
+        </div>
+      </div>
+
+      <div class="camp-card">
+        <div class="camp-header">
+          <span class="camp-name">Campaign 3 — Remarketing + Brand Protection</span>
+          <span class="camp-budget">$700 / month</span>
+        </div>
+        <div class="camp-type">Display + Search | Branded + Competitor terms</div>
+        <div class="camp-goal">Re-engages high-intent site visitors who did not convert. Protects branded search terms. Upsells existing patients to complementary treatments. Remarketing audience segments are active from Day 1.</div>
+        <div class="budget-bar-wrap">
+          <div class="budget-bar-label">Share of total monthly budget — 23.3%</div>
+          <div class="budget-bar-bg"><div class="budget-bar-fill" style="width:23.3%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEYWORDS -->
+    <div class="section" id="sec-keywords">
+      <div class="gold-bar"></div>
+      <div class="sec-title">Keyword strategy — intent tiering</div>
+
+      <div class="kw-tier">
+        <div class="kw-tier-label"><span class="tier-dot"></span>Tier 1 — Highest intent (Exact + Phrase match only)</div>
+        <div class="kw-chips">
+          <span class="chip chip-t1">[botox clinic toronto]</span>
+          <span class="chip chip-t1">[lip filler toronto]</span>
+          <span class="chip chip-t1">[sculptra toronto]</span>
+          <span class="chip chip-t1">[belkyra double chin toronto]</span>
+          <span class="chip chip-t1">[non surgical nose job toronto]</span>
+          <span class="chip chip-t1">[jawline filler toronto]</span>
+          <span class="chip chip-t1">[laser hair removal toronto]</span>
+          <span class="chip chip-t1">[fotona 4D toronto]</span>
+          <span class="chip chip-t1">[cheek filler toronto]</span>
+          <span class="chip chip-t1">[botox markham]</span>
+          <span class="chip chip-t1">[med spa markham]</span>
+          <span class="chip chip-t1">[cosmetic clinic markham]</span>
+        </div>
+      </div>
+
+      <div class="kw-tier">
+        <div class="kw-tier-label"><span class="tier-dot mid"></span>Tier 2 — High intent long-tail</div>
+        <div class="kw-chips">
+          <span class="chip chip-t2">"best botox clinic toronto"</span>
+          <span class="chip chip-t2">"lip filler appointment toronto"</span>
+          <span class="chip chip-t2">"med spa toronto dr"</span>
+          <span class="chip chip-t2">"botox near me toronto"</span>
+          <span class="chip chip-t2">"physician botox toronto"</span>
+          <span class="chip chip-t2">"asian facial aesthetics toronto"</span>
+          <span class="chip chip-t2">"natural lip filler toronto"</span>
+          <span class="chip chip-t2">"cosmetic clinic gta"</span>
+        </div>
+      </div>
+
+      <div class="kw-tier">
+        <div class="kw-tier-label"><span class="tier-dot neg"></span>Negative keywords — reviewed every week without exception</div>
+        <div class="kw-chips">
+          <span class="chip chip-neg">free</span>
+          <span class="chip chip-neg">cheap</span>
+          <span class="chip chip-neg">discount</span>
+          <span class="chip chip-neg">groupon</span>
+          <span class="chip chip-neg">DIY</span>
+          <span class="chip chip-neg">at home</span>
+          <span class="chip chip-neg">how to</span>
+          <span class="chip chip-neg">student</span>
+          <span class="chip chip-neg">training</span>
+          <span class="chip chip-neg">course</span>
+          <span class="chip chip-neg">learn</span>
+          <span class="chip chip-neg">side effects</span>
+          <span class="chip chip-neg">gone wrong</span>
+          <span class="chip chip-neg">risks</span>
+          <span class="chip chip-neg">before and after</span>
+          <span class="chip chip-neg">jobs</span>
+          <span class="chip chip-neg">career</span>
+          <span class="chip chip-neg">salary</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+        The negative keyword list is a living document. The Search Terms report is reviewed every single week for the first two months. Any informational, low-budget, or irrelevant query found is added immediately. This is the core mechanism that controls lead quality.
+      </div>
+    </div>
+
+    <!-- LANDING PAGES -->
+    <div class="section" id="sec-landing">
+      <div class="gold-bar"></div>
+      <div class="sec-title">Landing pages — live from Day 1</div>
+      <div class="sec-sub">Zero ad traffic goes to the homepage. All four pages are built and live before campaigns go live. Treatment-specific pages with a single CTA and no navigation escape routes produce qualified bookings.</div>
+
+      <div class="lp-card">
+        <div class="lp-head"><span>LP 1 — Botox Toronto</span><span class="lp-url">/botox-toronto</span></div>
+        <div class="lp-body">
+          <div class="lp-headline">"Natural Botox in Toronto. Physician-Administered. Real Results."</div>
+          <div class="lp-items">
+            <div class="lp-item">Hero section + single CTA button</div>
+            <div class="lp-item">Dr. Xu photo, credentials, Health Canada trust bar</div>
+            <div class="lp-item">3-step process (removes appointment anxiety)</div>
+            <div class="lp-item">Real patient photo gallery</div>
+            <div class="lp-item">FAQ objection busters (duration, pain, starting price range)</div>
+            <div class="lp-item">Doctor bio with credentials and specialisations</div>
+            <div class="lp-item">Form: Name, Phone, Treatment only. No email field.</div>
+            <div class="lp-item">Sticky CTA bar on mobile</div>
+          </div>
+          <div class="lp-excl">Excluded: site navigation, pricing pages, cross-links to other treatments, chat widgets</div>
+        </div>
+      </div>
+
+      <div class="lp-card">
+        <div class="lp-head"><span>LP 2 — Lip &amp; Facial Fillers Toronto</span><span class="lp-url">/lip-filler-toronto</span></div>
+        <div class="lp-body">
+          <div class="lp-headline">"Lip &amp; Facial Fillers in Toronto. Subtle. Natural. Physician-Grade."</div>
+          <div class="lp-items">
+            <div class="lp-item">Same structure as LP 1</div>
+            <div class="lp-item">Copy: lip, cheek, nose, jawline fillers</div>
+            <div class="lp-item">Dr. Xu signature techniques as differentiator</div>
+            <div class="lp-item">Natural results gallery (not overfilled aesthetics)</div>
+          </div>
+          <div class="lp-excl">Excluded: site navigation, pricing pages, cross-links, chat widgets</div>
+        </div>
+      </div>
+
+      <div class="lp-card">
+        <div class="lp-head"><span>LP 3 — Laser Hair Removal Toronto</span><span class="lp-url">/laser-hair-removal-toronto</span></div>
+        <div class="lp-body">
+          <div class="lp-headline">"Permanent Laser Hair Removal. Ai BBL HEROic Technology. Health Canada Approved."</div>
+          <div class="lp-items">
+            <div class="lp-item">Premium technology positioning</div>
+            <div class="lp-item">Differentiated from budget laser chains clinically, not promotionally</div>
+            <div class="lp-item">Session package framing to lift average order value</div>
+            <div class="lp-item">Safety and Health Canada certification prominent</div>
+          </div>
+          <div class="lp-excl">Excluded: site navigation, pricing pages, cross-links, chat widgets</div>
+        </div>
+      </div>
+
+      <div class="lp-card">
+        <div class="lp-head"><span>LP 4 — Brand / Med Spa</span><span class="lp-url">/id-cosmetic-clinic-toronto</span></div>
+        <div class="lp-body">
+          <div class="lp-headline">"Toronto's Physician-Led Med Spa — ID Cosmetic Clinic"</div>
+          <div class="lp-items">
+            <div class="lp-item">For branded searches and remarketing audiences</div>
+            <div class="lp-item">Full treatment range overview</div>
+            <div class="lp-item">Reviews and social proof prominent</div>
+            <div class="lp-item">Softer CTA: "Book a Free Consultation"</div>
+          </div>
+          <div class="lp-excl">Navigation permitted on this page only</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD CREATIVE -->
+    <div class="section" id="sec-creative">
+      <div class="gold-bar"></div>
+      <div class="sec-title">Ad creative framework</div>
+
+      <div class="ad-block">
+        <div class="ad-label">Example ad — Injectables campaign</div>
+        <div class="ad-headline">Botox in Toronto — Dr. Dan Xu | Physician-Led Med Spa | Book Your Consultation Today</div>
+        <div class="ad-url">idcosmeticclinic.ca/botox-toronto</div>
+        <div class="ad-desc">Natural-looking Botox by Dr. Dan Xu, Toronto's trusted cosmetic physician. Limited weekly appointments — book now. Not a beauty clinic. A medical practice. Personalised treatment plan from your first visit.</div>
+      </div>
+
+      <div style="margin-bottom:22px">
+        <div style="font-size:13px;font-weight:500;color:var(--dark);margin-bottom:10px">Headline pillars — used across all campaigns</div>
+        <div class="kw-chips">
+          <span class="chip chip-t2">Botox in Toronto — Dr. Dan Xu</span>
+          <span class="chip chip-t2">Physician-Led Med Spa</span>
+          <span class="chip chip-t2">Natural Results. Medical Precision.</span>
+          <span class="chip chip-t2">Book Your Consultation Today</span>
+          <span class="chip chip-t2">80,000+ Procedures. Real Results.</span>
+          <span class="chip chip-t2">Health Canada Approved Clinic</span>
+          <span class="chip chip-t2">Limited Weekly Appointments</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:22px">
+        <div style="font-size:13px;font-weight:500;color:var(--dark);margin-bottom:14px">Ad extensions — active from Day 1</div>
+
+        <div class="ext-section">
+          <div class="ext-label">Callout extensions</div>
+          <div class="ext-row"><span class="ext-badge">Physician-Led Clinic</span><span class="ext-badge">Natural Results</span><span class="ext-badge">15+ Years Experience</span><span class="ext-badge">Health Canada Approved</span><span class="ext-badge">80,000+ Procedures</span></div>
+        </div>
+
+        <div class="ext-section">
+          <div class="ext-label">Sitelink extensions</div>
+          <div class="ext-row"><span class="ext-badge">Botox</span><span class="ext-badge">Lip Fillers</span><span class="ext-badge">Laser Hair Removal</span><span class="ext-badge">Sculptra</span></div>
+        </div>
+
+        <div class="ext-section">
+          <div class="ext-label">Also active</div>
+          <div class="ext-row"><span class="ext-badge">Call extension (60-sec duration threshold)</span><span class="ext-badge">Location (Google Business Profile linked)</span></div>
+        </div>
+
+        <div class="ext-section">
+          <div class="ext-label">Not used</div>
+          <div class="ext-row"><span class="ext-badge off">Price extensions</span></div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        Price, "affordable," "cheap," and "deals" never appear in ad copy. These self-select the wrong audience before the first click. The goal is to attract patients who choose based on quality and Dr. Xu's credentials — not price.
+      </div>
+    </div>
+
+    <!-- HUBSPOT -->
+    <div class="section" id="sec-hubspot">
+      <div class="gold-bar"></div>
+      <div class="sec-title">HubSpot integration</div>
+      <div class="sec-sub">HubSpot lead forms replace standard forms on all landing pages from Day 1. Every submission maps to a contact record with full campaign attribution.</div>
+
+      <div class="hs-step">
+        <div class="hs-num">1</div>
+        <div class="hs-content">
+          <div class="hs-title">UTM tracking on every ad URL</div>
+          <div class="hs-desc">utm_source=google / utm_medium=cpc / utm_campaign=injectables / utm_term={keyword}. Every click traces back to a specific campaign, ad group, and keyword inside HubSpot automatically.</div>
+        </div>
+      </div>
+
+      <div class="hs-step">
+        <div class="hs-num">2</div>
+        <div class="hs-content">
+          <div class="hs-title">Contact properties mapped on every new record</div>
+          <div class="hs-desc">Treatment Interest, Lead Source, Campaign Name, Ad Group, Keyword, and Form Submission Date populated automatically. No manual data entry required from the clinic.</div>
+        </div>
+      </div>
+
+      <div class="hs-step">
+        <div class="hs-num">3</div>
+        <div class="hs-content">
+          <div class="hs-title">Instant internal notification to clinic</div>
+          <div class="hs-desc">SMS + email alert to the clinic triggered within 5 minutes of every form submission. Speed of first contact is the single biggest driver of whether a lead shows up to their appointment.</div>
+        </div>
+      </div>
+
+      <div class="hs-step">
+        <div class="hs-num">4</div>
+        <div class="hs-content">
+          <div class="hs-title">Automatic prospect SMS reply</div>
+          <div class="hs-desc">"Hi [Name], thanks for reaching out to ID Cosmetic Clinic. Dr. Xu's team will call within 2 hours. — ID Cosmetic Clinic." Sent immediately on form submission, every time.</div>
+        </div>
+      </div>
+
+      <div class="hs-step">
+        <div class="hs-num">5</div>
+        <div class="hs-content">
+          <div class="hs-title">Lead quality pipeline — measures true conversion, not just form fills</div>
+          <div class="hs-desc">Six stages track each lead from first submission through to completed treatment. Weekly report: call pickup rate + show-up rate by campaign, ad group, and keyword. This data feeds directly into bid and budget decisions.</div>
+        </div>
+      </div>
+
+      <div class="hs-pipeline">
+        <div class="pipe-stage active-pipe"><span class="ps-label">New lead</span><span class="ps-sub">Form submitted</span></div>
+        <div class="pipe-stage"><span class="ps-label">Called</span><span class="ps-sub">Phone attempted</span></div>
+        <div class="pipe-stage"><span class="ps-label">Reached</span><span class="ps-sub">Pickup confirmed</span></div>
+        <div class="pipe-stage"><span class="ps-label">Booked</span><span class="ps-sub">Appointment set</span></div>
+        <div class="pipe-stage"><span class="ps-label">Showed up</span><span class="ps-sub">Attended clinic</span></div>
+        <div class="pipe-stage"><span class="ps-label">Converted</span><span class="ps-sub">Treatment done</span></div>
+      </div>
+
+      <div class="info-box" style="margin-top:16px">
+        Advanced HubSpot dashboard build (pickup rate, show-up rate, CVR by campaign) and weekly report scheduling carries over to Week 2 at the latest. All core workflows — forms, UTMs, notifications, auto-reply, pipeline — are live by end of Week 1.
+      </div>
+    </div>
+
+    <!-- BIDDING -->
+    <div class="section" id="sec-bidding">
+      <div class="gold-bar"></div>
+      <div class="sec-title">Conversion tracking + bidding strategy</div>
+      <div class="sec-sub">Conversion tracking is live and verified before a single dollar of budget is spent.</div>
+
+      <div style="margin-bottom:24px">
+        <div style="font-size:14px;font-weight:500;color:var(--dark);margin-bottom:14px">Conversion setup</div>
+
+        <div class="conv-card">
+          <div class="conv-title">Primary — HubSpot form submission</div>
+          <div class="conv-desc">Fired via Google Tag Manager to Google Ads. Every HubSpot form submission on every landing page is tracked as a primary conversion and imported into Google Ads for bid optimisation.</div>
+        </div>
+
+        <div class="conv-card">
+          <div class="conv-title">Secondary — Phone call click (60-second minimum duration)</div>
+          <div class="conv-desc">Call duration threshold of 60 seconds defines a qualified call interaction. Tracked via call extension and imported into Google Ads. Phone leads show up at significantly higher rates than form-only leads.</div>
+        </div>
+
+        <div class="conv-card">
+          <div class="conv-title">Micro — 75% scroll depth on landing pages</div>
+          <div class="conv-desc">Diagnostic signal only. Shows whether landing page content is resonating. Not used for bidding — used for creative and layout decisions when CVR underperforms.</div>
+        </div>
+      </div>
+
+      <div class="bid-phase">
+        <div class="bid-phase-head">
+          <span class="bid-phase-name">Month 1 — Manual CPC with Enhanced CPC</span>
+          <span class="bid-tag">Days 1 to 30</span>
+        </div>
+        <div class="bid-detail">Start at $4 to $7 CAD CPC for Tier 1 keywords. Target Search Impression Share above 60% for top converting terms. Manual control protects budget during the learning phase. Smart Bidding requires 30 to 50 tracked conversions before it has sufficient signal to optimise effectively.</div>
+      </div>
+
+      <div class="bid-phase">
+        <div class="bid-phase-head">
+          <span class="bid-phase-name">Month 2+ — Target CPA</span>
+          <span class="bid-tag">Once 30+ conversions tracked</span>
+        </div>
+        <div class="bid-detail">Initial Target CPA set at $80 to $120 CAD per qualified lead. Calibrated against real show-up rate and appointment conversion data from the HubSpot pipeline. Adjusted monthly based on downstream clinic data, not just form submissions.</div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="section" id="sec-timeline">
+      <div class="gold-bar"></div>
+      <div class="sec-title">Rollout timeline — interactive task tracker</div>
+      <div class="sec-sub">Click any task to mark it complete. Full setup live by end of Week 1. HubSpot advanced dashboard carries to Week 2.</div>
+      <div id="timeline-container"></div>
+    </div>
+
+    <!-- QUALITY -->
+    <div class="section" id="sec-quality">
+      <div class="gold-bar"></div>
+      <div class="sec-title">The five factors that determine lead quality</div>
+
+      <ul class="quality-list">
+        <li>
+          <span class="q-num">1</span>
+          <div><strong>Negative keyword list reviewed weekly without exception.</strong> The Search Terms report reveals every irrelevant query burning budget. Any informational, low-budget, or off-topic term is added immediately. This is not optional maintenance — it is the core mechanism of lead quality control.</div>
+        </li>
+        <li>
+          <span class="q-num">2</span>
+          <div><strong>All traffic goes to treatment-specific landing pages, never the homepage.</strong> Treatment-specific pages with a single CTA and no navigation escape routes produce qualified bookings. Homepage traffic produces curiosity browsers.</div>
+        </li>
+        <li>
+          <span class="q-num">3</span>
+          <div><strong>Clinic team calls every lead within 5 minutes.</strong> Speed of first contact is the single largest variable in whether a lead shows up. A 24-hour response delay loses the appointment. A 5-minute call catches the prospect while intent is at its peak.</div>
+        </li>
+        <li>
+          <span class="q-num">4</span>
+          <div><strong>Call extensions active from Day 1.</strong> Phone leads show up at significantly higher rates than form-only leads. Call tracking with a 60-second minimum also feeds cleaner conversion data into the bidding algorithm, improving its targeting over time.</div>
+        </li>
+        <li>
+          <span class="q-num">5</span>
+          <div><strong>Dr. Xu's name and credentials in every ad.</strong> The single most effective signal for self-selecting patients who value quality over price. Patients who clicked on "physician-led" and "Dr. Dan Xu" are the patients who show up, commit to treatment, and refer others.</div>
+        </li>
+      </ul>
+
+      <div style="margin-top:26px">
+        <div class="sec-title" style="margin-bottom:14px">Remarketing audience segments</div>
+
+        <div class="remark-seg">
+          <div class="seg-name">Visited treatment page — did not submit form</div>
+          <div class="seg-desc">Served a treatment-specific ad with a stronger CTA. Re-engages people who showed clear interest but needed more time.</div>
+          <div class="seg-msg">"Still thinking about it? Dr. Xu has limited appointments this week."</div>
+        </div>
+
+        <div class="remark-seg">
+          <div class="seg-name">Visited booking or contact page — did not complete</div>
+          <div class="seg-desc">Highest intent segment. These visitors were seconds away from submitting. Urgency messaging re-captures them before they book elsewhere.</div>
+          <div class="seg-msg">"Your consultation spot is still available."</div>
+        </div>
+
+        <div class="remark-seg">
+          <div class="seg-name">Past converters — 90-day window</div>
+          <div class="seg-desc">Upsell to complementary treatments. Existing patients have the highest show-up rates and the highest lifetime value. Excluded from all prospecting campaigns for 30 days post-conversion to prevent budget waste.</div>
+          <div class="seg-msg">Excluded from prospecting campaigns 30 days post-conversion.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Prepared for ID Cosmetic Clinic &nbsp;|&nbsp; Confidential</div>
+
+</div>
+
+<script>
+const weeks = [
+  {
+    label: "Week 1 — Full setup",
+    badge: "wk-crit",
+    badgeText: "Live by Day 7",
+    tasks: [
+      {text:"Google Ads account build: campaign structure, ad groups, match types, ad copy",priority:"crit"},
+      {text:"All negative keywords loaded — Tier 1 list active from Day 1",priority:"crit"},
+      {text:"All four landing pages built and live, hidden from site navigation",priority:"crit"},
+      {text:"Responsive Search Ads written and uploaded for all three campaigns",priority:"crit"},
+      {text:"All ad extensions configured: callouts, sitelinks, call extension, location",priority:"crit"},
+      {text:"Google Tag Manager container set up and published",priority:"high"},
+      {text:"Form submission conversion tracking verified firing in Google Ads",priority:"crit"},
+      {text:"Call tracking set up with 60-second minimum duration threshold",priority:"crit"},
+      {text:"75% scroll depth micro-conversion set up on all four landing pages",priority:"high"},
+      {text:"UTM parameters configured on every ad URL",priority:"crit"},
+      {text:"HubSpot forms replace standard forms on all landing pages",priority:"crit"},
+      {text:"HubSpot contact properties mapped: treatment, source, campaign, keyword",priority:"crit"},
+      {text:"Instant internal notification (SMS + email to clinic) workflow live",priority:"crit"},
+      {text:"Automatic prospect SMS auto-reply workflow live",priority:"crit"},
+      {text:"Lead quality pipeline stages created in HubSpot",priority:"high"},
+      {text:"Google Business Profile linked and verified",priority:"high"},
+      {text:"Campaigns go live — Manual CPC with Enhanced CPC",priority:"crit"},
+    ]
+  },
+  {
+    label: "Week 2 — HubSpot advanced + first optimisation pass",
+    badge: "wk-next",
+    badgeText: "Days 8 to 14",
+    tasks: [
+      {text:"HubSpot lead quality dashboard built: pickup rate, show-up rate, CVR by campaign",priority:"high"},
+      {text:"First Search Terms report reviewed — new negatives added immediately",priority:"crit"},
+      {text:"Bid adjustments by device, location, and time of day based on early data",priority:"high"},
+      {text:"Remarketing audiences confirmed populated — remarketing campaign fully active",priority:"high"},
+      {text:"A/B headline variants added to top ad groups based on early CTR data",priority:"norm"},
+      {text:"HubSpot weekly lead quality report template built and scheduled",priority:"high"},
+      {text:"Landing page performance review: scroll depth and CVR by page",priority:"norm"},
+    ]
+  },
+  {
+    label: "Month 2 — Bid strategy transition + scale",
+    badge: "wk-future",
+    badgeText: "Day 30+",
+    tasks: [
+      {text:"Evaluate conversion volume — 30+ conversions required before transition",priority:"high"},
+      {text:"Transition eligible campaigns to Target CPA if data supports it",priority:"high"},
+      {text:"First full lead quality review with clinic: show-up rate by campaign",priority:"crit"},
+      {text:"Budget reallocation based on cost per qualified appointment (HubSpot data)",priority:"high"},
+      {text:"Search Impression Share analysis — identify gaps in top converting keywords",priority:"norm"},
+    ]
+  }
+];
+
+const state = {};
+const openState = {0:true, 1:false, 2:false};
+
+weeks.forEach((week, wi) => {
+  week.tasks.forEach((_, ti) => { state[`${wi}-${ti}`] = false; });
+});
+
+function render() {
+  const container = document.getElementById('timeline-container');
+  container.innerHTML = '';
+
+  weeks.forEach((week, wi) => {
+    const isOpen = openState[wi] || false;
+    const done = week.tasks.filter((_,ti) => state[`${wi}-${ti}`]).length;
+    const total = week.tasks.length;
+    const pct = Math.round((done/total)*100);
+
+    const el = document.createElement('div');
+    el.className = 'timeline-week';
+    el.innerHTML = `
+      <div class="week-head" data-wi="${wi}">
+        <span class="week-label">
+          <span class="week-badge ${week.badge}">${week.badgeText}</span>
+          <span class="week-label-text">${week.label}</span>
+        </span>
+        <span style="display:flex;align-items:center;gap:12px">
+          <span class="progress-num">${done}/${total} &nbsp; ${pct}%</span>
+          <span class="wk-arrow" style="transform:${isOpen?'rotate(90deg)':'rotate(0deg)'}">&rsaquo;</span>
+        </span>
+      </div>
+      ${isOpen ? `<div class="week-tasks open">
+        ${week.tasks.map((t,ti) => {
+          const key = `${wi}-${ti}`;
+          const isDone = state[key];
+          const pClass = t.priority==='crit'?'p-crit':t.priority==='high'?'p-high':'p-norm';
+          const pLabel = t.priority==='crit'?'Critical':t.priority==='high'?'High':'Standard';
+          return `<div class="task-item">
+            <div class="task-check${isDone?' done':''}" data-key="${key}"></div>
+            <div style="flex:1">
+              <div class="task-text${isDone?' done-text':''}">${t.text}</div>
+              <span class="task-pill ${pClass}">${pLabel}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>` : ''}
+    `;
+    container.appendChild(el);
+  });
+
+  container.querySelectorAll('.week-head').forEach(h => {
+    h.addEventListener('click', () => {
+      const wi = parseInt(h.dataset.wi);
+      openState[wi] = !openState[wi];
+      render();
+    });
+  });
+
+  container.querySelectorAll('.task-check').forEach(c => {
+    c.addEventListener('click', e => {
+      e.stopPropagation();
+      state[c.dataset.key] = !state[c.dataset.key];
+      render();
+    });
+  });
+}
+
+render();
+
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('sec-' + btn.dataset.sec).classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
