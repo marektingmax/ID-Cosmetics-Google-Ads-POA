@@ -1,0 +1,1 @@
+# ID-Cosmetics-Google-Ads-POA
